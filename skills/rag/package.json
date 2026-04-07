@@ -1,0 +1,23 @@
+{
+  "name": "@chunliangclaw/skill-rag",
+  "version": "0.1.0",
+  "private": true,
+  "description": "内置 Skill：企业知识库检索",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -b",
+    "dev": "tsc -b --watch",
+    "clean": "rimraf dist *.tsbuildinfo"
+  },
+  "dependencies": {
+    "@chunliangclaw/core": "workspace:*",
+    "@chunliangclaw/rag": "workspace:*",
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "rimraf": "^6.0.0",
+    "typescript": "^5.7.0"
+  }
+}

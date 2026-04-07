@@ -1,0 +1,81 @@
+{
+  "_说明": "以下以下划线 _ 开头的键仅为文档说明，可删除；其余为有效配置项。敏感连接串请写在实际字段值里，并通过「美元符+花括号+大写环境变量名+反花括号」引用进程环境变量（见下方 apiKey、database.url）。",
+  "_providers说明": "定义 named provider，供 models.*.provider 引用；不要在说明文字里写美元花括号占位符，以免被加载器误解析",
+  "providers": {
+    "deepseek": {
+      "type": "openai-compatible",
+      "baseUrl": "${DEEPSEEK_BASE_URL}",
+      "apiKey": "${DEEPSEEK_API_KEY}",
+      "timeoutMs": 60000,
+      "maxRetries": 2
+    }
+  },
+  "_models说明": "chat 必填；vision / embedding 可选（DeepSeek 暂无官方 embedding 时可省略 embedding，避免再依赖 OPENAI_API_KEY）",
+  "models": {
+    "chat": {
+      "provider": "deepseek",
+      "model": "deepseek-chat",
+      "stream": false
+    }
+  },
+  "_channels说明": "飞书使用 WebSocket 长连接（OpenClaw 风格），只需 appId + appSecret，无需公网 IP。connectionMode 默认 websocket；dmPolicy 控制私聊策略；groupPolicy 控制群聊策略。",
+  "channels": {
+    "feishu": {
+      "enabled": true,
+      "appId": "${FEISHU_APP_ID}",
+      "appSecret": "${FEISHU_APP_SECRET}",
+      "connectionMode": "websocket",
+      "domain": "feishu",
+      "dmPolicy": "open",
+      "groupPolicy": "open",
+      "requireMention": true
+    }
+  },
+  "database": {
+    "url": "${DATABASE_URL}",
+    "maxConnections": 10,
+    "enablePgvector": true
+  },
+  "_redis说明": "可选；用于会话、限流等（按实际部署填写）",
+  "redis": {
+    "url": "redis://localhost:6379",
+    "keyPrefix": "cclaw:"
+  },
+  "rbac": {
+    "roles": [
+      {
+        "id": "staff",
+        "name": "普通员工",
+        "departmentIds": [],
+        "allowedSkills": [
+          "*"
+        ],
+        "permissions": [
+          "bom:read",
+          "bom:write",
+          "kb:read"
+        ]
+      }
+    ],
+    "defaultRoleId": "staff"
+  },
+  "skills": {
+    "directories": [
+      "./skills"
+    ]
+  },
+  "knowledgeBase": {
+    "watch": false,
+    "roots": [
+      "./docs"
+    ],
+    "defaultTopK": 5
+  },
+  "gateway": {
+    "port": 3000,
+    "host": "0.0.0.0",
+    "sessionTtlSeconds": 1800,
+    "rateLimitPerMinute": 30
+  },
+  "logLevel": "info"
+}

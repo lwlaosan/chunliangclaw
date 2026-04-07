@@ -1,0 +1,8 @@
+{
+  "id": "bom",
+  "name": "BOM 物料清单",
+  "description": "解析用户输入的物料清单，计算用量，保存到数据库",
+  "version": "0.1.0",
+  "defaultEnabled": true,
+  "triggerKeywords": ["物料", "BOM", "用量", "面料", "辅料", "材料"]
+}

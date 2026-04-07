@@ -1,0 +1,21 @@
+{
+  "name": "@chunliangclaw/channels-feishu",
+  "version": "0.1.0",
+  "private": true,
+  "description": "飞书渠道适配器：事件验签、消息解析、Open API 回复与媒体下载",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -b",
+    "dev": "tsc -b --watch",
+    "clean": "rimraf dist *.tsbuildinfo"
+  },
+  "dependencies": {
+    "@chunliangclaw/core": "workspace:*",
+    "@larksuiteoapi/node-sdk": "^1.60.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0"
+  }
+}

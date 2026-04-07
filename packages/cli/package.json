@@ -1,0 +1,27 @@
+{
+  "name": "@chunliangclaw/cli",
+  "version": "0.1.0",
+  "private": true,
+  "description": "chunliangclaw 命令行工具（全局包名亦可通过 bin chunliangclaw 调用）",
+  "main": "dist/cli.js",
+  "types": "dist/cli.d.ts",
+  "bin": {
+    "chunliangclaw": "./dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "dev": "tsc -b --watch",
+    "clean": "rimraf dist *.tsbuildinfo"
+  },
+  "dependencies": {
+    "@chunliangclaw/config": "workspace:*",
+    "@chunliangclaw/gateway": "workspace:*",
+    "commander": "^12.0.0",
+    "dotenv": "^16.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "rimraf": "^6.0.0",
+    "typescript": "^5.6.0"
+  }
+}

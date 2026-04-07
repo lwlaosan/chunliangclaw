@@ -1,0 +1,17 @@
+{
+  "name": "@chunliangclaw/auth",
+  "version": "0.1.0",
+  "private": true,
+  "description": "RBAC 权限校验：Principal 解析、权限断言与工具过滤",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -b",
+    "dev": "tsc -b --watch",
+    "clean": "rimraf dist *.tsbuildinfo"
+  },
+  "dependencies": {
+    "@chunliangclaw/core": "workspace:*",
+    "zod": "^3.23.0"
+  }
+}

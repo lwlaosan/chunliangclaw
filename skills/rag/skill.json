@@ -1,0 +1,8 @@
+{
+  "id": "rag",
+  "name": "知识库搜索",
+  "description": "搜索企业知识库获取相关信息",
+  "version": "0.1.0",
+  "defaultEnabled": true,
+  "triggerKeywords": ["知识", "文档", "制度", "规范", "SOP"]
+}

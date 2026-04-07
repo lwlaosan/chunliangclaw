@@ -1,0 +1,16 @@
+{
+  "name": "@chunliangclaw/core",
+  "version": "0.1.0",
+  "private": true,
+  "description": "核心类型定义：UnifiedMessage、Principal、ToolDefinition 等",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -b",
+    "dev": "tsc -b --watch",
+    "clean": "rimraf dist *.tsbuildinfo"
+  },
+  "dependencies": {
+    "zod": "^3.23.0"
+  }
+}

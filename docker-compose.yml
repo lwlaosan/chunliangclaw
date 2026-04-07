@@ -1,0 +1,41 @@
+version: "3.9"
+
+services:
+  # PostgreSQL + pgvector
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: chunliangclaw-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: chunliangclaw
+      POSTGRES_PASSWORD: changeme
+      POSTGRES_DB: chunliangclaw
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./migrations:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U chunliangclaw"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Redis（会话、限流、去重、任务队列）
+  redis:
+    image: redis:7-alpine
+    container_name: chunliangclaw-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  pgdata:
+  redisdata:

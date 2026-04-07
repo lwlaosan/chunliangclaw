@@ -1,0 +1,21 @@
+{
+  "name": "@chunliangclaw/prompts",
+  "version": "0.1.0",
+  "private": true,
+  "description": "LLM 系统提示与 BOM 抽取等提示词模板",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -b",
+    "dev": "tsc -b --watch",
+    "clean": "rimraf dist *.tsbuildinfo"
+  },
+  "dependencies": {
+    "@chunliangclaw/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "rimraf": "^6.0.0",
+    "typescript": "^5.6.0"
+  }
+}

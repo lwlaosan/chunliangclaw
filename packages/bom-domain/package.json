@@ -1,0 +1,22 @@
+{
+  "name": "@chunliangclaw/bom-domain",
+  "version": "0.1.0",
+  "private": true,
+  "description": "BOM 领域模型：解析、用量计算、仓储接口（M1 仅接口）",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -b",
+    "dev": "tsc -b --watch",
+    "clean": "rimraf dist *.tsbuildinfo"
+  },
+  "dependencies": {
+    "@chunliangclaw/core": "workspace:*",
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "rimraf": "^6.0.0",
+    "typescript": "^5.7.0"
+  }
+}

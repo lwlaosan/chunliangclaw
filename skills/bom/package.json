@@ -1,0 +1,25 @@
+{
+  "name": "@chunliangclaw/skill-bom",
+  "version": "0.1.0",
+  "private": true,
+  "description": "内置 Skill：BOM 物料清单解析、用量计算与保存",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -b",
+    "dev": "tsc -b --watch",
+    "clean": "rimraf dist *.tsbuildinfo"
+  },
+  "dependencies": {
+    "@chunliangclaw/bom-domain": "workspace:*",
+    "@chunliangclaw/core": "workspace:*",
+    "@chunliangclaw/llm": "workspace:*",
+    "@chunliangclaw/prompts": "workspace:*",
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "rimraf": "^6.0.0",
+    "typescript": "^5.7.0"
+  }
+}
